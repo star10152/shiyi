@@ -1,0 +1,14 @@
+<UserControl x:Class="Shiyi.ShortcutView" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{DynamicResource Page}">
+    <UserControl.Resources><ResourceDictionary Source="/Shiyi;component/Views/Fluent.xaml"/></UserControl.Resources>
+
+    <DockPanel><Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,10"><DockPanel LastChildFill="False"><Button x:Name="Save" DockPanel.Dock="Right" Content="保存并应用" Style="{StaticResource Primary}"/></DockPanel></Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"><Grid Margin="18" MinWidth="295">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="74"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition Height="42"/><RowDefinition Height="42"/><RowDefinition Height="42"/></Grid.RowDefinitions>
+            <TextBlock Text="全局快捷键" FontSize="18" FontWeight="SemiBold" Grid.ColumnSpan="3"/>
+            <TextBlock Text="翻译选中文字" Grid.Row="1" Style="{StaticResource Caption}" Margin="0,0,12,0"/><ComboBox x:Name="TranslateMod" Grid.Row="1" Grid.Column="1" Margin="0,4" AutomationProperties.Name="翻译修饰键"/><ComboBox x:Name="TranslateKey" Grid.Row="1" Grid.Column="2" Margin="8,4,0,4" AutomationProperties.Name="翻译按键"/>
+            <TextBlock Text="框选截图" Grid.Row="2" Style="{StaticResource Caption}"/><ComboBox x:Name="CaptureMod" Grid.Row="2" Grid.Column="1" Margin="0,4" AutomationProperties.Name="截图修饰键"/><ComboBox x:Name="CaptureKey" Grid.Row="2" Grid.Column="2" Margin="8,4,0,4" AutomationProperties.Name="截图按键"/>
+            <TextBlock Text="截图翻译" Grid.Row="3" Style="{StaticResource Caption}"/><ComboBox x:Name="ScreenshotTranslateMod" Grid.Row="3" Grid.Column="1" Margin="0,4" AutomationProperties.Name="截图翻译修饰键"/><ComboBox x:Name="ScreenshotTranslateKey" Grid.Row="3" Grid.Column="2" Margin="8,4,0,4" AutomationProperties.Name="截图翻译按键"/>
+        </Grid></ScrollViewer>
+    </DockPanel>
+</UserControl>

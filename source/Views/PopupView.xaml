@@ -1,0 +1,42 @@
+<UserControl x:Class="Shiyi.PopupView" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{DynamicResource Page}">
+    <UserControl.Resources><ResourceDictionary Source="/Shiyi;component/Views/Fluent.xaml"/></UserControl.Resources>
+
+    <Border Background="{StaticResource CanvasBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Padding="9" CornerRadius="11">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="24"/>
+                <RowDefinition/>
+                <RowDefinition Height="34"/>
+            </Grid.RowDefinitions>
+            <DockPanel x:Name="Header" Background="Transparent" Cursor="SizeAll">
+                <Button x:Name="ClosePopup" DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="×" FontSize="17" Width="32" Padding="0" AutomationProperties.Name="关闭译文浮窗"/>
+                <ToggleButton x:Name="Pin" DockPanel.Dock="Right" Style="{StaticResource PinAction}" VerticalAlignment="Center" AutomationProperties.Name="浮窗置顶">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE718;" Margin="0,0,5,0"/>
+                        <TextBlock x:Name="PinLabel" Text="置顶" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </ToggleButton>
+                <TextBlock Text="快捷译文" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock x:Name="Source" Grid.Row="1" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis"/>
+            <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0" Margin="0,0,0,5">
+                <Grid>
+                    <TextBox x:Name="Result" IsReadOnly="True" Style="{StaticResource Editor}" Padding="10,8" AutomationProperties.Name="浮窗译文"/>
+                    <ProgressBar x:Name="ResultProgress" VerticalAlignment="Top" Margin="5,0" Style="{StaticResource TranslationProgress}" AutomationProperties.Name="正在翻译"/>
+                </Grid>
+            </Border>
+            <DockPanel Grid.Row="3" LastChildFill="True">
+                <Button x:Name="Open" DockPanel.Dock="Left" Content="打开主窗口" Style="{StaticResource Ghost}"/>
+                <Button x:Name="Copy" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="复制译文" IsEnabled="False"/>
+                <Button x:Name="Speak" DockPanel.Dock="Right" Style="{StaticResource CardIcon}" Margin="0,0,3,0" IsEnabled="False"
+                        ToolTip="朗读快捷译文" AutomationProperties.Name="朗读快捷译文">
+                    <TextBlock x:Name="SpeakIcon" Style="{StaticResource Icon}" Text="&#xE767;" Margin="0" FontSize="14"/>
+                </Button>
+                <TextBlock x:Name="Status" Style="{StaticResource Caption}" Foreground="{StaticResource WarnBrush}"
+                           TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Grid>
+    </Border>
+</UserControl>
